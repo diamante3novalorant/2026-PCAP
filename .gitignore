@@ -235,3 +235,4 @@ fliperama-cpp/*
 *.class
 !fliperama-java/*.csv
 !fliperama-java/*.java
+!fliperama-java/*.md
