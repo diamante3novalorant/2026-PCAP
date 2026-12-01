@@ -101,6 +101,25 @@ void cadastrar(vector<string> &apelidos, vector<int> &partidas){
     cout << "Jogador " << novo << " cadastrado." << endl;
 }
 
+void excluir(vector<string> &apelidos, vector<int> &partidas){
+    string procurado;
+    int pos;
+
+    titulo("EXCLUIR JOGADOR");
+    procurado = ler_texto("Apelido");
+    pos = buscar(apelidos, procurado);
+
+    if (pos == -1) {
+        cout << "Jogador nao encontrado." << endl;
+        return;
+    }
+
+    apelidos.erase(apelidos.begin() + pos);
+    partidas.erase(partidas.begin() + pos);
+    salvar(apelidos, partidas);
+    cout << "Jogador " << procurado << " excluido." << endl;
+}
+
 void listar (vector<string> &apelidos, vector<int> &partidas){
     int i, qtd = apelidos.size();
 
@@ -170,11 +189,13 @@ int main() {
             jogar_adivinhe(apelidos, partidas);
         } else if (opcao == 2){
             cadastrar(apelidos, partidas);
-        } else {
+        } else if (opcao == 3){
             listar(apelidos, partidas);
+        } else {
+            excluir(apelidos, partidas);
         }
         mostrar_menu();
-        opcao = ler_numero("Sua escolha", 0, 3);
+        opcao = ler_numero("Sua escolha", 0, 4);
     }
     
     salvar(apelidos, partidas);
