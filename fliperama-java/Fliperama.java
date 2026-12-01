@@ -5,6 +5,9 @@
 * LIAC       : Menu com validação, cadastro de jogadores em fichas (Classe Jogador)
 *              numa lista que cresce, e um jogo que conta as partidas de quem jogou.
 */
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -16,6 +19,7 @@ class Jogador {
 
 public class Fliperama {
     static final String DONO = "Rodz🤑";
+    static final String ARQUIVO = "jogadores.csv";
     static Scanner teclado = new Scanner(System.in);
     static Random sorteio = new Random();
 
@@ -66,6 +70,40 @@ public class Fliperama {
         }
         return -1;
     }
+
+    static void salvar(ArrayList<Jogador> jogadores) throws IOException {
+        PrintWriter arquivo = new PrintWriter (ARQUIVO);
+        Jogador j;
+        int i, qtd = jogadores.size();
+
+        for(i = 0; i < qtd; i++) {
+            j = jogadores.get(i);
+            arquivo.println(j.apelido + "," + j.partidas);
+        }
+        arquivo.close();
+    }
+
+    static  void carregar(ArrayList<Jogador> jogadores) throws IOException {
+        File arquivo = new File(ARQUIVO);
+        Scanner leitor;
+        String[] partes;
+        Jogador j;
+
+        if (!arquivo.exists()) {
+            return;
+        }    
+
+        leitor = new Scanner(arquivo);
+        while (leitor.hasNextLine()) {
+            partes = leitor.nextLine().split(",");
+            j = new Jogador();
+            j.apelido = partes[0];
+            j.partidas = Integer.parseInt(partes[1]);
+            jogadores.add(j);
+        }
+        leitor.close();
+    }
+
     static void cadastrar(ArrayList<Jogador> jogadores) {
         Jogador novo = new Jogador();
 
@@ -196,10 +234,11 @@ public class Fliperama {
         linha();
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         ArrayList<Jogador> jogadores = new ArrayList<Jogador>();
         int opcao;
 
+        carregar(jogadores);
         mostrarMenu();
         opcao = lerNumero("Sua escolha", 0, 4);
         while (opcao != 0) {
@@ -215,7 +254,8 @@ public class Fliperama {
             mostrarMenu();
             opcao = lerNumero("Sua escolha", 0, 4);
         }
-
+        
+        salvar(jogadores);
         titulo("Ate a proxima!");
     }
 }
