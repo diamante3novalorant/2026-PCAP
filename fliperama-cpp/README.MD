@@ -63,6 +63,10 @@ Se encontrar o apelido, retorna sua posição. Caso não encontre, retorna `-1`.
 
 A comparação também ignora diferenças entre letras maiúsculas e minúsculas. Assim, `Rodrigo` e `rodrigo` são considerados o mesmo apelido.
 
+## Mudanças Finais
+Função 'excluir' com 'erase' na linha 105 até a 121
+e salvar depois de cada cadastro na linha 101 
+
 ## Autoavaliação
 
 | Critério | Conceito que espero | Onde se prova (arquivo e linha) |
@@ -72,3 +76,4 @@ A comparação também ignora diferenças entre letras maiúsculas e minúsculas
 | 3. Jogo e partidas | A | Linhas 142 a 178 (jogo de adivinhação, identificação do jogador e contagem de partidas). |
 | 4. Persistência | A | Linhas 84 a 108 (salvar e carregar jogadores); linhas 197 a 217 (carregamento na entrada e salvamento na saída). |
 | 5. Documentação e comparação | A | `README.md`, seções O que é, O que mudou do C?, O que o C++ decidiu por mim? e Autoavaliação. |
+
