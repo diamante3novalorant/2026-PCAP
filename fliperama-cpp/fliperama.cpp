@@ -98,6 +98,7 @@ void cadastrar(vector<string> &apelidos, vector<int> &partidas){
 
     apelidos.push_back(novo);
     partidas.push_back(0);
+    salvar(apelidos, partidas);
     cout << "Jogador " << novo << " cadastrado." << endl;
 }
 
