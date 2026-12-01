@@ -231,3 +231,7 @@ fliperama-cpp/*
 !fliperama-cpp/*.cpp
 !fliperama-cpp/*.csv
 !fliperama-cpp/*.MD
+
+*.class
+!fliperama-java/*.csv
+!fliperama-java/*.java
